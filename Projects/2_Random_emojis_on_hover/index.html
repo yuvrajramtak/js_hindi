@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Emojis on Hover</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(white,black);
+            font-family: Arial, sans-serif;
+        }
+
+        #emoji {
+            font-size: 8rem;
+            filter: grayscale(1);
+            transition: transform 0.5s ease, filter 0.5s ease;
+            cursor: pointer;
+            user-select: none;
+            
+        }
+
+        #emoji:hover {
+            transform: scale(2);
+            filter: grayscale(0);
+        }
+
+        h2 {
+            margin-top: 60px;
+            font-size: 3rem;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="emoji">😁</div>
+ 
+    <h2>Hover on Emojis to See the Effect</h2>
+
+    <script>
+        // Emoji element ko select kiya
+        const btn = document.querySelector("#emoji");
+
+        // Emojis ki list banayi
+        const emojis = [
+            "😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "😇",
+            "🙂", "🙃", "😉", "😌", "😍", "🥰", "😘", "😗", "😙", "😚",
+            "😋", "😛", "😜", "🤪", "😝", "🤑", "🤗", "🤭", "🤫", "🤔",
+            "🤐", "🤨", "😐", "😑", "😶", "😏", "😒", "🙄", "😬", "🤥",
+            "😌", "😔", "😪", "🤤", "😴", "😷", "🤒", "🤕", "🤢", "🤮",
+            "🥴", "😵", "🤯", "🤠", "🥳", "😎", "🤓", "🧐", "😕", "😟",
+            "🙁", "☹️", "😮", "😯", "😲", "😳", "🥺", "😦", "😧", "😨",
+            "😰", "😥", "😢", "😭", "😱", "😖", "😣", "😞", "😓", "😩",
+            "😫", "😤", "😡", "😠", "🤬", "😈", "👿", "💀", "☠️", "💩",
+            "🤡", "👹", "👺", "👻", "👽", "👾", "🤖"
+        ];
+
+        // Jab user emoji pe hover kare, tab random emoji show karo
+        btn.addEventListener('click', () => {
+            // Random index generate karke, us emoji ko show karo
+            const randomIndex = Math.floor(Math.random() * emojis.length);
+            btn.innerHTML = emojis[randomIndex];
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // JavaScript Practice Tasks - Rewritten Pure JS File by Namale
+
+// Basic String and Variable Tasks
+let sentence = "Learning JavaScript is interesting";
+console.log("First character:", sentence.charAt(0));
+console.log("Last character:", sentence.charAt(sentence.length - 1));
+console.log("Length:", sentence.length);
+console.log("Character at index 10:", sentence.charAt(10));
+
+// Object Tasks - Mobile
+let mobile = {
+    brand: "Samsung",
+    model: "Galaxy S21",
+    year: 2021,
+    os: "Android"
+};
+mobile.battery = "4500mAh";
+mobile.os = "Android 13";
+
+for (let prop in mobile) {
+    console.log(`${prop}:`, mobile[prop]);
+}
+
+// Object and Function Binding
+let employee = {
+    firstName: "Megha",
+    lastName: "Sharma"
+};
+
+function introduce(position) {
+    console.log(`Hi, I am ${this.firstName} ${this.lastName}, working as ${position}`);
+}
+
+let introMegha = introduce.bind(employee, "Developer");
+introMegha();
+
+let anotherEmp = { firstName: "Rahul", lastName: "Verma" };
+introduce.call(anotherEmp, "Manager");
+
+console.log(introduce.toString());
+
+// Constructor Function
+function Laptop(brand, model, ram, storage) {
+    this.brand = brand;
+    this.model = model;
+    this.ram = ram;
+    this.storage = storage;
+}
+
+let laptop1 = new Laptop("HP", "Pavilion", "8GB", "512GB SSD");
+let laptop2 = new Laptop("Dell", "Inspiron", "16GB", "1TB HDD");
+
+console.log(`Brand: ${laptop1.brand}, RAM: ${laptop1.ram}`);
+console.log(`Brand: ${laptop2.brand}, RAM: ${laptop2.ram}`);
+
+// Vowel Counting
+function countVowels(string) {
+    return [...string.toLowerCase()].filter(char => 'aeiou'.includes(char)).length;
+}
+console.log("Vowel count:", countVowels("Programming is Awesome!"));
+
+// Loops Practice
+let countDown = 10;
+do {
+    console.log(countDown);
+    countDown--;
+} while (countDown >= 1);
+
+// Utility Bill Calculator
+const calculateWaterBill = () => 250 * 5;
+const calculateGasBill = () => 150 * 7;
+console.log("Total Bill:", calculateWaterBill() + calculateGasBill());
+
+// Pre/Post Increment Practice
+let x = 3;
+let y = 7;
+console.log((++x) * (--y));
+console.log((x++) + (--y));
+console.log((--x) + (y--));
+console.log((++x) * (y++));
+
+// Mobile & Internet Bill
+const mobileBill = (calls = 200, rate = 1.5) => calls * rate;
+const internetBill = (data = 100, rate = 5) => data * rate;
+let mb = mobileBill();
+let ib = internetBill();
+console.log(`Mobile Bill: ${mb}, Internet Bill: ${ib}, Total: ${mb + ib}`);
+
+// For Loop - Variable Update
+for (let j = 1; j <= 5;) {
+    let tempX = 2;
+    ++tempX;
+    j = ++tempX;
+    console.log(j);
+}
+
+// Reverse Loop
+for (let k = 5; k >= 1; k--) console.log(`The value of k is: ${k}`);
+
+// Even Numbers with Loop
+for (let m = 0; m <= 10; m++) if (m % 2 === 0) console.log(m);
+
+// Control Flow and Conditions
+let num1 = 10;
+let num2 = 20;
+if (num1 < num2) console.log(`${num1} is less than ${num2}`);
+
+const isUserLoggedIn = true;
+if (isUserLoggedIn) console.log("User is logged in");
+
+let a = 10;
+let b = "10";
+if (a == b) console.log(`${a} is equal to ${b}`);
+
+let c = 10;
+let d = 12;
+if (c === d) console.log("c is equal to d");
+
+let e = 10;
+let f = 20;
+if (e != f) console.log("e is not equal to f");
+
+let g = 10;
+let h = 20;
+if (g !== h) console.log("g is not equal to h");
+
+let p = 30;
+let q = 20;
+if (p > q) console.log("p is greater than q");
+
+let r = 10;
+let s = 20;
+if (r < s) console.log("r is less than s");
+
+let t = 25;
+let u = 20;
+if (t >= u || 5 > 3) console.log("t is greater than or equal to u");
+
+let v = 10;
+let w = 20;
+if (v <= w) console.log(`${v} is less than or equal to ${w}`);
+
+const temperature = 41;
+console.log(temperature < 50 ? "Temperature is less than 50" : "Temperature is greater than 50");
+console.log("Code Executed");
+
+const score = 200;
+if (score >= 200) {
+    const power = "fly";
+    var power1 = "swim";
+    console.log("User power:", power);
+}
+console.log("User power:", power1);
+
+const balance = 3200;
+if (balance > 1000) console.log("User has balance greater than 1000");
+
+const bankBalance = 2000;
+if (bankBalance < 500) console.log("Bank balance is less than 500");
+else if (bankBalance < 1000) console.log("Bank balance is less than 1000");
+else if (bankBalance < 1500) console.log("Bank balance is less than 1500");
+else console.log("Bank balance is greater than 1500");
+
+const UserLoggedIn = true;
+const debitCard = true;
+const loggedInFromGoogle = false;
+const loggedInFromEmail = true;
+
+if (UserLoggedIn && debitCard) console.log("Allowed to buy Course");
+if (loggedInFromGoogle || loggedInFromEmail) console.log("User Logged in from Google or Email");
+
+const month = 3;
+switch (month) {
+    case 1:
+        console.log("January");
+        break;
+    case 2:
+        console.log("February");
+        break;
+    case 3:
+        console.log("March");
+        break;
+    default:
+        console.log("Invalid Month");
+}
+
+const rainbowColor = "Yellow";
+switch (rainbowColor) {
+    case "Violet": console.log("The color is Violet"); break;
+    case "Indigo": console.log("The color is Indigo"); break;
+    case "Blue": console.log("The color is Blue"); break;
+    case "Green": console.log("The color is Green"); break;
+    case "Yellow": console.log("The color is Yellow"); break;
+    default: console.log("Invalid Color");
+}
+
+const iceTeaPrice = 120;
+console.log(iceTeaPrice > 100 ? "Price Greater than 100" : "Price Less than 100");
+
+const iceTeaPrice2 = 120;
+console.log(
+    iceTeaPrice2 > 100 ? "Price Greater than 100" :
+    iceTeaPrice2 < 100 ? "Price Less than 100" : "Price is 100"
+);
+
+const iceTeaPrice3 = 120;
+console.log(
+    iceTeaPrice3 > 100 ? "Price Greater than 100" :
+    iceTeaPrice3 < 100 ? "Price Less than 100" :
+    iceTeaPrice3 === 100 ? "Price is 100" :
+    "Price is not a number"
+);
+
+const useremail = "meghraj@gmail.com";
+console.log(useremail ? "User Email Present" : "No Email Present");
+
+const useremail2 = "";
+console.log(useremail2 ? "User Email Present" : "No Email Present");
+
+const emptyArray = [];
+if (emptyArray.length === 0) console.log("Array is empty");
+
+const emptyObject = {};
+if (Object.keys(emptyObject).length === 0) console.log("Object is empty");
+
+console.log("Value1:", 5 ?? 10);
+console.log("Value2:", null ?? 10);
+console.log("Value3:", undefined ?? 15);
+console.log("Value4:", null ?? 20 ?? 30);
+
+  </script>
+</body>
+</html>

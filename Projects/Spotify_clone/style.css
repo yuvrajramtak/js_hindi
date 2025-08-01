@@ -1,0 +1,145 @@
+/* Google Fonts import kiye gaye hain */
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Varela+Round&display=swap");
+
+/* Body background color set kar diya */
+body {
+  background-color: antiquewhite;
+}
+
+/* Sab elements ka margin & padding 0 kar diya for clean layout */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation bar ke liye font family set kiya */
+nav {
+  font-family: "Ubuntu", sans-serif;
+}
+
+/* Navbar ke andar ul ka styling: flex display, center alignment */
+nav ul {
+  display: flex;
+  align-items: center;
+  list-style-type: none; /* bullet points hata diye */
+  height: 65px;
+  background-color: black;
+  color: white;
+}
+
+/* Har li item me spacing */
+nav ul li {
+  padding: 0 12px;
+}
+
+/* Logo image ka size aur padding */
+.brand img {
+  width: 44px;
+  padding: 0 8px;
+}
+
+/* Brand name ke liye styling: flex + font size/boldness */
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: bolder;
+  font-size: 1.3rem;
+}
+
+/* Main container for songs */
+.container {
+  min-height: 72vh; /* screen height ka 72% */
+  background-color: black;
+  color: white;
+  font-family: "Varela Round", sans-serif;
+  display: flex;
+  margin: 23px auto; /* center the container */
+  width: 70%;
+  border-radius: 12px;
+  padding: 34px;
+  background-image: url("bg.jpg"); /* Background image add kiya */
+}
+
+/* Bottom music control bar */
+.bottom {
+  position: sticky; /* Stick at bottom */
+  bottom: 0;
+  height: 130px;
+  background-color: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Music control icons ke upar margin */
+.icons {
+  margin-top: 14px;
+}
+
+/* Icons pe hover cursor change */
+.icons i {
+  cursor: pointer;
+}
+
+/* Music progress bar ki styling */
+#myProgressBar {
+  width: 80vw; /* 80% of viewport width */
+  cursor: pointer;
+}
+
+/* Song list container me margin upar se */
+.songItemContainer {
+  margin-top: 74px;
+}
+
+/* Har song ke liye box styling */
+.songItem {
+  height: 50px;
+  display: flex;
+  background-color: white;
+  color: black;
+  margin: 12px 0;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 34px;
+}
+
+/* Song image style */
+.songItem img {
+  width: 43px;
+  margin: 0 23px;
+  border-radius: 34px;
+}
+
+/* Timestamp spacing */
+.timestamp {
+  margin: 0 23px;
+}
+
+/* Timestamp ke andar play icon hover effect */
+.timestamp i {
+  cursor: pointer;
+}
+
+/* Currently playing song info */
+.songInfo {
+  position: absolute;
+  left: 10vw;
+  font-family: "Varela Round", sans-serif;
+}
+
+/* Playing gif ke liye transition effect */
+.songInfo img {
+  opacity: 0;
+  transition: opacity 0.4s ease-in;
+}
+
+/* Responsive design ke liye media query */
+@media only screen and (max-width: 1100px) {
+  body {
+    background-color: red; /* Mobile screens par background red kar diya for testing */
+  }
+}

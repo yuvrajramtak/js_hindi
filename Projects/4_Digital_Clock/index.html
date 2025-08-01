@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Bruno Ace", sans-serif;
+      font-weight: bolder;
+    }
+
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center; /* Horizontal center */
+      align-items: center;     /* Vertical center (sahi kiya align-content → align-items) */
+      height: 100vh;
+      width: 100%;
+    }
+
+    .clock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #20c20c; /* Digital green color */
+      font-size: 70px;
+      letter-spacing: 7px;
+    }
+
+    .clock span {
+      padding: 0 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="clock">
+
+  </div>
+
+  <script>
+
+    const clock = document.querySelector('.clock');
+
+    // Tick function jo har second time update karega
+    function tick() {
+      const now = new Date(); // Current time liya
+      const h = now.getHours();   // Hours nikale
+      const m = now.getMinutes(); // Minutes nikale
+      const s = now.getSeconds(); // Seconds nikale
+
+      // Leading zero ke liye padStart ka use kiya (01, 02...10)
+      const formattedTime = `
+        <span>${String(h).padStart(2, '0')} :</span>
+        <span>${String(m).padStart(2, '0')} :</span>
+        <span>${String(s).padStart(2, '0')}</span>
+      `;
+
+      // Clock ke andar HTML inject kiya
+      clock.innerHTML = formattedTime;
+    }
+
+    // Har 1000ms (1 second) me tick() call hoga
+    setInterval(tick, 1000);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #00ffcc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex; 
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #clock {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      background-color: #222;
+      padding: 20px 40px;
+      margin: 0 auto;
+      width: 40%;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+  </style>
+</head>
+<body>
+<h1>Digital Clock</h1>
+
+  <div id="clock">00:00:00</div>
+  <br>
+<hr>
+<script>
+  // Clock element ko select kiya jisme time dikhana hai
+  let clock = document.querySelector('#clock');
+
+  // setInterval ka use karke har 1 second mein time update kar rahe hain
+  setInterval(() => {
+    let date = new Date(); // Current date and time liya
+    let time = date.toLocaleTimeString(); // Time ko readable string format mein convert kiya (hh:mm:ss AM/PM)
+    clock.innerHTML = `${time}`; // Clock ke andar time show kiya
+  }, 1000); // 1000 milliseconds = 1 second
+</script>
+
+
+</body>
+</html>

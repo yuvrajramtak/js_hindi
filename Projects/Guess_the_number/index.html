@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        /* CSS: Game UI Design */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f2f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2a60ff;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        form {
+            margin: 20px 0;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 16px;
+            background-color: #2a60ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1c49cc;
+        }
+
+        .resultParas {
+            margin-top: 20px;
+            background-color: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #d6e0ff;
+        }
+
+        .guesses, .lastResult, .lowOrHi {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .lowOrHi {
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h3>Number Guessing Game</h3>
+    <p>Try and Guess a random Number from 1 to 100</p>
+    <p>You have 10 attempts to guess the right Number</p>
+
+    <h1>Guess the Number</h1>
+
+    <form class="form">
+        <input type="number" id="guessField" class="guessField" min="1" max="100" required>
+        <input type="submit" value="Submit Guess" id="subt" class="guessSubmit">
+    </form>
+
+    <div class="resultParas">
+        <p>Previous Guesses: <span class="guesses"></span></p>
+        <p>Remaining Guesses: <span class="lastResult">10</span></p>
+        <p class="lowOrHi"></p>
+    </div>
+</div>
+
+<script>
+    // 🔢 Random number generate karna (1 se 100 tak)
+    let randomNumber = parseInt(Math.random() * 100 + 1);
+
+    // 🔗 DOM elements ko access kar rahe hain
+    const submit = document.querySelector('#subt');
+    const userInput = document.querySelector('#guessField');
+    const guessSlot = document.querySelector('.guesses');
+    const remaining = document.querySelector('.lastResult');
+    const lowOrHi = document.querySelector('.lowOrHi');
+    const startOver = document.querySelector('.resultParas');
+
+    const p = document.createElement('p'); // 🔘 New game button banane ke liye
+
+    let prevGuess = [];     // 💾 Pichle sare guesses yahan store honge
+    let numGuess = 1;       // 🔢 Kitni baar guess kiya gaya
+    let playGame = true;    // ✅ Game chalu hai ya nahi
+
+    // ✅ Agar game chalu hai toh event listener lagao
+    if (playGame) {
+        submit.addEventListener('click', function (e) {
+            e.preventDefault(); // 📛 Form submit hone se rokna
+            const guess = parseInt(userInput.value); // 📥 Input leke number mein convert
+            validateGuess(guess); // ✅ Guess check karne bhejna
+        });
+    }
+
+    // 🔍 Guess sahi hai ya nahi check karte hain
+    function validateGuess(guess) {
+        if (isNaN(guess)) {
+            alert("Please Enter a Valid Number");
+        } else if (guess < 1) {
+            alert("Please Enter a Number Greater than 0");
+        } else if (guess > 100) {
+            alert("Please Enter a Number Less than 100");
+        } else {
+            // ✅ Guess sahi range mein hai
+            prevGuess.push(guess); // Guess save kar do list mein
+
+            if (numGuess === 11) {
+                displayGuess(guess);
+                displayMessage(`❌ Game Over! Random Number was ${randomNumber}`);
+                endGame();
+            } else {
+                displayGuess(guess);
+                checkGuess(guess); // ✅ Number match hua ya nahi
+            }
+        }
+    }
+
+    // ✅ Check karo number match hua ya nahi
+    function checkGuess(guess) {
+        if (guess === randomNumber) {
+            displayMessage('🎉 Congrats! You guessed it right!');
+            endGame(); // 🎯 Game khatam agar number sahi hai
+        } else if (guess < randomNumber) {
+            displayMessage('🔻 Too low! Try a higher number.');
+        } else if (guess > randomNumber) {
+            displayMessage('🔺 Too high! Try a lower number.');
+        }
+    }
+
+    // 📋 Guess ko show karte hain UI mein
+    function displayGuess(guess) {
+        userInput.value = '';
+        guessSlot.innerHTML += `${guess} `;
+        numGuess++;
+        remaining.innerHTML = `${11 - numGuess}`;
+    }
+
+    // 📣 Message dikhana (Correct/High/Low)
+    function displayMessage(message) {
+        lowOrHi.innerHTML = `<h2>${message}</h2>`;
+    }
+
+    // ❌ Game khatam hone ke baad inputs disable + new game button
+    function endGame() {
+        userInput.value = '';
+        userInput.setAttribute('disabled', '');
+        p.classList.add('button');
+        p.innerHTML = `<h2 id="newGame" style="color:#2a60ff; cursor:pointer;">🔁 Start New Game</h2>`;
+        startOver.appendChild(p);
+        playGame = false;
+        newGame();
+    }
+
+    // 🔁 New game ko setup karo
+    function newGame() {
+        const newGameButton = document.querySelector('#newGame');
+        newGameButton.addEventListener('click', function () {
+            randomNumber = parseInt(Math.random() * 100 + 1);
+            prevGuess = [];
+            numGuess = 1;
+            guessSlot.innerHTML = '';
+            remaining.innerHTML = '10';
+            lowOrHi.innerHTML = '';
+            userInput.removeAttribute('disabled');
+            startOver.removeChild(p);
+            playGame = true;
+        });
+    }
+</script>
+
+</body>
+</html>

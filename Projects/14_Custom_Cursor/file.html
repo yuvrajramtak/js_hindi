@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Cursor With JS</title>
+
+    <style>
+        /* Sabhi elements ka margin, padding 0 set kiya aur box-sizing border-box rakha */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            cursor: none; /* Default cursor ko chhupa diya */
+        }
+
+        /* Body aur HTML ka size full page se bhi zyada (200vh) liya for scroll testing */
+        body,
+        html {
+            width: 100%;
+            height: 200vh;
+            background-color: white; /* Background safed rakha */
+        }
+
+        /* Inner cursor ek chhota white dot hai jo mouse ke bilkul sath chalta hai */
+        .inner-cursor {
+            position: fixed; /* Fixed position taaki scroll ke saath na hile */
+            left: 10px;
+            height: 10px;
+            width: 10px;
+            transform: translate(-50%, -50%); /* Center point cursor ka beech me ho */
+            background-color: white;
+            mix-blend-mode: difference; /* White background me white dot visible banane ke liye */
+            border-radius: 50%; /* Circle shape */
+            pointer-events: none; /* Cursor kisi element se interact na kare */
+            transition: width 0.5s height 0.5s; /* Smooth transition jab size change ho */
+        }
+
+        /* Outer cursor thoda bada circle hai */
+        .outer-cursor {
+            position: fixed;
+            left: 10px;
+            height: 25px;
+            width: 25px;
+            transform: translate(-50%, -50%);
+            border: 1px solid white; /* Sirf border dikhega */
+            mix-blend-mode: difference; /* Background ke contrast me dikhai de */
+            border-radius: 50%; /* Circle shape */
+            pointer-events: 0.1ms; /* Yeh galat hai: isse koi effect nahi hota, sahi: none; hona chahiye */
+            transition: 0.1s; /* Quick transition for movement */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Inner aur Outer Cursor ke divs -->
+    <div class="inner-cursor"></div>
+    <div class="outer-cursor"></div>
+
+    <script>
+        // Dono cursor elements ko select kiya
+        let innerCursor = document.querySelector('.inner-cursor')
+        let outerCursor = document.querySelector('.outer-cursor')
+
+        // Jab bhi mouse move ho, function call karo
+        document.addEventListener("mousemove" , moveCursor)
+
+        function moveCursor(e) {
+            let x = e.clientX; // X position of mouse
+            let y = e.clientY; // Y position of mouse
+
+            // Inner cursor ki position update karo
+            innerCursor.style.left = `${x}px`;
+            innerCursor.style.top = `${y}px`;
+
+            // Outer cursor ki position bhi update karo
+            outerCursor.style.left = `${x}px`;
+            outerCursor.style.top = `${y}px`;
+        }
+    </script>
+</body>
+
+</html>

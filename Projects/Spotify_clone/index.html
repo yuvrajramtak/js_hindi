@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- HTML ka document type define karta hai -->
+    <meta charset="UTF-8"> <!-- Character encoding set karta hai -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE ke liye compatibility set karta hai -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design ke liye viewport set -->
+    <title>Spotify - Your favourite music is here</title> <!-- Page title -->
+    <link rel="stylesheet" href="style.css"> <!-- External CSS file link -->
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <nav>
+        <ul>
+            <!-- Brand logo aur name -->
+            <li class="brand"><img src="logo.png" alt="Spotify"> Spotify</li>
+            <!-- Navigation items -->
+            <li>Home</li>
+            <li>About</li>
+        </ul>
+    </nav>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Song list section -->
+        <div class="songList">
+            <h1>Best of NCS - No Copyright Sounds</h1>
+            <div class="songItemContainer">
+                <!-- Ek song item (repeat ho raha hai multiple times) -->
+                <div class="songItem">
+                    <img src="covers/1.jpg" alt="1"> <!-- Song cover image -->
+                    <span class="songName">Let me Love You</span> <!-- Song ka naam -->
+                    <span class="songlistplay">
+                        <span class="timestamp">
+                            05:34 <!-- Song duration -->
+                            <i id="0" class="far songItemPlay fa-play-circle"></i> <!-- Play icon with unique ID -->
+                        </span>
+                    </span>
+                </div>
+
+                <!-- Baaki ke song items bhi similar hain, bas image aur id alag hai -->
+                <div class="songItem">
+                    <img src="covers/2.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="1" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/3.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="2" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/4.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="3" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/5.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="4" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/6.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="5" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/7.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="6" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/8.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="7" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/9.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="8" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+
+                <div class="songItem">
+                    <img src="covers/10.jpg" alt="1">
+                    <span class="songName">Let me Love You</span>
+                    <span class="songlistplay">
+                        <span class="timestamp">05:34 <i id="9" class="far songItemPlay fa-play-circle"></i> </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner for currently playing song (design purpose) -->
+        <div class="songBanner"></div>
+    </div>
+
+    <!-- Bottom control bar -->
+    <div class="bottom">
+        <!-- Progress bar for music -->
+        <input type="range" name="range" id="myProgressBar" min="0" value="0" max="100">
+
+        <!-- Music control icons (Previous, Play, Next) -->
+        <div class="icons">
+            <!-- Icons ko FontAwesome se import kiya gaya hai -->
+            <i class="fas fa-3x fa-step-backward" id="previous"></i> <!-- Peechla gaana -->
+            <i class="far fa-3x fa-play-circle" id="masterPlay"></i> <!-- Play button -->
+            <i class="fas fa-3x fa-step-forward" id="next"></i> <!-- Agla gaana -->
+        </div>
+
+        <!-- Playing song info -->
+        <div class="songInfo">
+            <img src="playing.gif" width="42px" alt="" id="gif"> <!-- Playing animation -->
+            <span id="masterSongName">Warriyo - Mortals [NCS Release]</span> <!-- Gaane ka naam -->
+        </div>
+    </div>
+
+    <!-- JavaScript file link for interactivity -->
+    <script src="script.js"></script>
+
+    <!-- FontAwesome icons ke liye external CDN link -->
+    <script src="https://kit.fontawesome.com/26504e4a1f.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

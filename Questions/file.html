@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            background: #f9f9f9;
+        }
+        h2 {
+            margin-top: 2em;
+            color: #333;
+        }
+        .question-block {
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            margin-bottom: 1.5em;
+            padding: 1em 1.5em;
+        }
+        .hint {
+            color: #666;
+            font-size: 0.97em;
+            margin-top: 0.3em;
+        }
+        .category {
+            font-weight: bold;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Practice Questions</h1>
+
+    <div id="questions"></div>
+
+    <script>
+        // Each question is [category, question, hint]
+        const questions = [
+            ["Variables", "Write a JS example that demonstrates a basic concept of variables.", "Use var, let, or const."],
+            ["Variables", "Write a JS example that changes a let variable's value after initialization.", "Only let and var can be reassigned."],
+            ["Variables", "Declare a const and try modifying it. What happens?", "const values can’t be reassigned (for primitives)."],
+            ["Variables", "Create a variable without using let, var, or const.", "It becomes a global variable."],
+            ["Variables", "Write a function with a local var and access it outside the function.", "Function-scoped variables can't be accessed outside."],
+            ["Data Types", "Declare variables of type string, number, and boolean.", 'Use "text", 123, true.'],
+            ["Data Types", "What will typeof null return in JavaScript?", "It's a famous bug in JS!"],
+            ["Data Types", 'Convert a string "5" into a number and log the result.', 'Use Number("5") or parseInt.'],
+            ["Operators", "Add 2 numbers and display the result.", "Use + operator."],
+            ["Operators", "Find the remainder when 10 is divided by 3.", "Use %."],
+            ["Operators", "Increment a variable by 1.", "Use ++."],
+            ["Functions", "Declare a function that returns the sum of 2 arguments.", "Use return inside the function."],
+            ["Functions", "Call a function and print its return value.", "Store in variable or log directly."],
+            ["Functions", "Convert a normal function into an arrow function.", "Use => syntax."],
+            ["Conditionals", "Write a program that checks if a number is positive or negative.", "Use if...else."],
+            ["Conditionals", "Check if a number is divisible by 2 and 3.", "Use % and &&."],
+            ["Loops", "Write a for loop to print numbers 1 to 5.", "for (let i = 1; i <= 5; i++)"],
+            ["Loops", "Use a while loop to print even numbers from 1 to 10.", "Check i % 2 === 0."],
+            ["Arrays", "Create an array with 5 fruit names.", "Use []."],
+            ["Arrays", "Access the third item in an array.", "Arrays are 0-indexed."],
+            ["Arrays", "Add a new item at the end of an array.", "Use .push()."],
+            ["Strings", "Find the length of a string.", "Use .length."],
+            ["Strings", 'Convert "hello" to uppercase.', "Use .toUpperCase()."],
+            ["Strings", "Concatenate two strings.", "Use + or template literals."],
+            ["Objects", "Create an object with keys name, age, and city.", "Use { key: value } syntax."],
+            ["Objects", "Access the age property from an object.", 'Use object.age or object["age"].'],
+            ["Objects", "Add a new key email to an existing object.", "Use dot or bracket notation."],
+            ["Objects", "Delete a property from an object.", "Use the delete keyword."],
+            ["Template Literals", 'Use a template literal to print "Hello, my name is John".', "Use backticks and ${}."],
+            ["Template Literals", "Embed an expression inside a template string.", "Example: 2 + 2 = ${2 + 2}"],
+            ["Type Conversion", "Convert true to a string.", "Use String(true)."],
+            ["Type Conversion", 'Convert "123" to a number.', 'Use Number("123") or parseInt.'],
+            ["Basic Math", "Find the square of a number.", "Use number * number."],
+            ["Basic Math", "Calculate the area of a rectangle.", "Use length * width."],
+            ["Basic Math", "Round 4.7 down to the nearest integer.", "Use Math.floor(4.7)."],
+            ["Comparison", 'Check if 5 is equal to "5" with and without type coercion.', "Use == and ===."],
+            ["Comparison", "Compare two numbers and log the greater one.", "Use if...else."],
+            ["Comparison", "Check if a number is not equal to another number.", "Use != or !==."],
+            ["Logical Operators", "Check if a number is between 10 and 20.", "Use && operator."],
+            ["Logical Operators", "Check if either of two values is true.", "Use || operator."],
+            ["Basic DOM", 'Select a <div> with ID container.', 'Use document.getElementById("container").'],
+            ["Basic DOM", "Change the text inside a paragraph element.", "Use .innerText or .textContent."],
+            ["Basic DOM", "Change the background color of a div.", "Use .style.backgroundColor."],
+            ["Basic Events", "Write a button click handler using onclick.", "Use button.onclick = function() {}."],
+            ["Basic Events", "Alert a message when a user submits a form.", 'Use onsubmit or addEventListener("submit", ...).'],
+            ["Date Object", "Get the current year.", "Use new Date().getFullYear()."],
+            ["Date Object", "Display the current day of the week.", "Use getDay() and map to array of days."],
+            ["Math Object", "Get a random number between 1 and 10.", "Use Math.floor(Math.random() * 10) + 1."],
+            ["Math Object", "Find the largest number from a set.", "Use Math.max()."],
+            ["Math Object", "Find the square root of 64.", "Use Math.sqrt(64)."],
+            ["Simple Scope", "Define a variable inside a function and try to access it outside.", "It’s function-scoped and inaccessible outside."],
+            ["Simple Scope", "What happens when two variables with the same name are declared inside and outside a function?", "The inner one shadows the outer one."],
+            ["Simple Scope", "Declare a global variable and access it in a function.", "Global variables are accessible everywhere."],
+            ["Array Methods", "Add a number at the beginning of an array.", "Use .unshift()."],
+            ["Array Methods", "Remove the last item in an array.", "Use .pop()."],
+            ["Array Methods", "Check if an array contains the number 7.", "Use .includes(7)."],
+            ["Array Methods", "Get the index of the first occurrence of a value.", "Use .indexOf()."],
+            ["Array Methods", "Sort an array of numbers in ascending order.", "Use .sort((a, b) => a - b)."],
+            ["Strings", "Extract the first 3 characters of a string.", "Use .substring(0, 3)."],
+            ["Strings", 'Replace “world” with “JavaScript” in a string.', 'Use .replace("world", "JavaScript").'],
+            ["Strings", "Check if a string starts with a specific letter.", 'Use .startsWith("letter").'],
+            ["Strings", "Convert a string to lowercase.", "Use .toLowerCase()."],
+            ["Strings", "Trim extra whitespace from a string.", "Use .trim()."],
+            ["Strings", "Split a sentence into words.", 'Use .split(" ").'],
+            ["Arrays", "Iterate over an array and print each value.", "Use for...of loop."],
+            ["Arrays", "Use forEach to log each item in an array.", "array.forEach(item => console.log(item))."],
+            ["Functions", "Create a function that multiplies 2 numbers.", "Use return a * b."],
+            ["Functions", "Create a function with a default parameter.", 'Use function greet(name = "User").'],
+            ["Conditionals", "Write a function that checks if a number is odd.", "Use % 2 !== 0."],
+            ["Conditionals", "Use a switch to print the name of a weekday from a number.", "Use switch(day) with case blocks."],
+            ["Loops", "Write a loop to sum numbers from 1 to 100.", "Use a running sum variable inside a for loop."],
+            ["Loops", "Loop through an array using a for loop.", "Use for (let i = 0; i < array.length; i++)."],
+            ["Basic DOM", "Change the font size of a paragraph on button click.", "Use .style.fontSize in an event handler."],
+            ["Basic Events", "Show an alert when the mouse enters a div.", "Use onmouseenter or addEventListener."],
+            ["Basic Events", "Prevent a form from submitting.", "Use event.preventDefault() in a submit handler."],
+            ["Date Object", "Get the current date in YYYY-MM-DD format.", "Use getFullYear(), getMonth() + 1, and getDate()."],
+            ["Date Object", "Display the current time in HH:MM format.", "Use getHours() and getMinutes()."],
+            ["Math Object", "Get the absolute value of -20.", "Use Math.abs()."],
+            ["Math Object", "Round a number to the nearest integer.", "Use Math.round()."],
+            ["Math Object", "Get the value of PI.", "Use Math.PI."],
+            ["Type Conversion", "Convert undefined to a string.", "Use String(undefined)."],
+            ["Type Conversion", 'Convert an empty string to a number.', 'Use Number("").'],
+            ["Logical Operators", "Check if a number is outside the range 10–20.", "Use || with < 10 or > 20."],
+            ["Comparison", "Compare two strings alphabetically.", "'apple' < 'banana' is true."],
+            ["Arrays", "Reverse an array.", "Use .reverse()."],
+            ["Arrays", "Join all array elements with a dash -.", 'Use .join("-").'],
+            ["Strings", "Check if a string contains a word.", "Use .includes()."],
+            ["Strings", "Find the index of a character in a string.", "Use .indexOf()."],
+            ["Functions", "Return the length of an input string using a function.", "Use .length inside the function."],
+            ["Functions", 'Write a function that logs "Hello, World!".', "Use console.log() inside a function."],
+            ["Loops", "Print every even number from 1 to 20.", "Use % 2 === 0 in if inside loop."],
+            ["Loops", "Use a do...while loop to count to 5.", "Loop runs at least once."],
+            ["Conditionals", "Write a function to check if a number is positive, negative, or zero.", "Use if, else if, and else."],
+            ["Basic DOM", "Change image source using JavaScript.", "Use .src property of an <img> element."],
+            ["Basic DOM", "Toggle a class on a button click.", "Use .classList.toggle()."],
+            ["Basic Events", "Add a double-click event listener to a div.", 'Use ondblclick or addEventListener("dblclick").'],
+            ["Simple Scope", "What is the output of a variable declared with var inside a loop?", "var is function-scoped, not block-scoped."],
+            ["Array Methods", "Use .map() to double each number in an array.", "array.map(num => num * 2)."],
+            ["Array Methods", "Use .filter() to get numbers greater than 10.", "array.filter(num => num > 10)."],
+            ["Array Methods", "Use .reduce() to get the sum of all numbers.", "array.reduce((sum, val) => sum + val, 0)."],
+            ["Functions", "Write a function that returns the square of a number.", "Use return num * num."],
+            ["Functions", "Pass a function as an argument to another function.", "Functions are first-class citizens in JS."],
+            ["Objects", "Loop through all properties of an object.", "Use for...in."],
+            ["Objects", "Check if a property exists in an object.", "Use 'prop' in obj."],
+            ["Objects", "Use Object.keys() to get all keys of an object.", "Returns an array of keys."],
+            ["Objects", "Use Object.values() to get all values of an object.", "Returns an array of values."],
+            ["Strings", "Repeat a string 3 times.", "Use .repeat(3)."],
+            ["Strings", "Check if a string ends with a specific character.", "Use .endsWith()."],
+            ["Numbers", "Check if a value is a number.", "Use typeof or isNaN() carefully."],
+            ["Numbers", "Convert a floating number to an integer.", "Use Math.floor(), Math.ceil(), or parseInt()."],
+            ["Strings", "Get the ASCII code of a character.", "Use .charCodeAt()."],
+            ["Strings", "Convert an ASCII code to character.", "Use String.fromCharCode()."],
+            ["DOM", "Create a new paragraph element using JS.", 'Use document.createElement("p").'],
+            ["DOM", "Append a new element to the body.", "Use document.body.appendChild()."],
+            ["DOM", "Remove an element from the DOM.", "Use .removeChild() on the parent."],
+            ["Events", "Change the text of a div when a button is clicked.", "Use an event listener and .innerText."],
+            ["Arrays", "Use Array.isArray() to check if a variable is an array.", "Returns true if it is an array."],
+            ["Booleans", "Use Boolean() to convert any value to boolean.", 'Try with 0, "", "hello", null.'],
+            ["Logical", "Use ! to invert a boolean value.", "!true becomes false."],
+            ["Loops", "Break out of a loop when a condition is met.", "Use break."],
+            ["Loops", "Skip an iteration in a loop.", "Use continue."],
+            ["Functions", "Return multiple values using an array.", "Use return [val1, val2]."],
+            ["Functions", "Return multiple values using an object.", "Use return { name: ..., age: ... }."],
+            ["Destructuring", "Extract values from an array using destructuring.", "Use [a, b] = arr."],
+            ["Destructuring", "Extract properties from an object using destructuring.", "Use {name, age} = obj."],
+            ["Destructuring", "Swap values of two variables using array destructuring.", "[a, b] = [b, a]."],
+            ["Function Expression", "Assign a function to a variable.", "Use const fn = function() {}."],
+            ["Arrow Function", "Convert a simple function to an arrow function.", "Use const fn = () => {}."],
+            ["Arrow Function", "Write an arrow function that adds 2 to a number.", "const addTwo = n => n + 2."],
+            ["Callback", "Pass a function to setTimeout that logs a message after 2 seconds.", "Use setTimeout(() => { ... }, 2000)."],
+            ["JSON", "Convert an object to a JSON string.", "Use JSON.stringify()."],
+            ["JSON", "Convert a JSON string to an object.", "Use JSON.parse()."],
+            ["Booleans", "Use a ternary operator to assign Yes if a number is positive.", 'let result = num > 0 ? "Yes" : "No".'],
+            ["Comparison", "What is the result of null == undefined?", "Try it in console; it's true."],
+            ["Falsy Values", "List all JavaScript falsy values.", "false, 0, '', null, undefined, NaN."],
+            ["Truthy Values", "Check if a non-empty array is truthy.", "All objects (including arrays) are truthy."],
+            ["Arrays", "Remove duplicates from an array using a Set.", "Use new Set(array) and convert back to array."],
+            ["Set", "Add a value to a Set and check its size.", "Use .add() and .size."],
+            ["Map", "Create a new Map and set a key-value pair.", "Use myMap.set(key, value)."],
+            ["Map", "Get a value from a Map using a key.", "Use .get(key)."],
+            ["DOM", "Disable a button using JavaScript.", "Use button.disabled = true."],
+            ["DOM", "Add a CSS class to an element.", 'Use .classList.add("className").'],
+            ["DOM", "Remove a CSS class from an element.", 'Use .classList.remove("className").'],
+            ["Events", "Add a keydown event to an input box.", 'Use addEventListener("keydown", ...).'],
+            ["Events", "Display the character typed by the user.", "Use event.key in a keydown handler."],
+            ["Browser", "Redirect user to another URL using JavaScript.", 'Use window.location.href = "url".'],
+            ["Window", "Show a confirmation box and log user response.", "Use confirm()."],
+            ["Window", "Ask user to enter their name and greet them.", "Use prompt() and then alert()."],
+            ["Errors", "Use try...catch to handle a JSON parsing error.", "Wrap JSON.parse() in try { ... } catch(e) { ... }."],
+            ["Debugging", "Use console.log() to check values inside a loop.", "Log variables and track flow step-by-step."]
+        ];
+
+        // Group questions by category
+        const grouped = {};
+        questions.forEach(([cat, q, h]) => {
+            if (!grouped[cat]) grouped[cat] = [];
+            grouped[cat].push({ q, h });
+        });
+
+        const container = document.getElementById("questions");
+        Object.keys(grouped).forEach(cat => {
+            const h2 = document.createElement("h2");
+            h2.textContent = cat;
+            container.appendChild(h2);
+
+            grouped[cat].forEach(({ q, h }) => {
+                const div = document.createElement("div");
+                div.className = "question-block";
+                div.innerHTML = `<div>${q}</div><div class="hint"><span class="category">Hint:</span> ${h}</div>`;
+                container.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>

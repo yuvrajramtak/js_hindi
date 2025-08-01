@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Element</title>
+
+  </head>
+
+  <body>
+    <h1>Selecting Element in DOM</h1>
+
+    <ul>
+      <li>List 1</li>
+      <li id="second">
+        <p>Lorem ipsum dolor sit amet.</p>
+      </li>
+      <li>List 3</li>
+    </ul>
+
+    <ul>
+      <li class="listitem">List 1</li>
+      <li class="listitem">List 2</li>
+      <li class="listitem">List 3</li>
+      <li class="listitem">List 4</li>
+    </ul>
+
+    <script>
+      let x = document.getElementById("second");
+      console.log(x); // Output: <li id="second">...</li>
+    </script> 
+
+    <script>
+    //Selecting the element by ClassName
+    let elm1 = document.getElementsByClassName("listitem")[0].innerHTML; // Access the first element in the collection.
+    document.write(elm1); // Output: List 1
+
+document.getElementsByClassName
+   // Selecting the element by ID
+    let elm = document.getElementById("second");
+    console.log(elm);
+    console.log(elm.innerHTML); // Output: List 2
+
+    //Update the content of the element
+    elm.innerHTML = "Updated List 2"; // Update the content of the element
+  </script> 
+
+
+
+  </body>
+</html>

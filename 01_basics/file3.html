@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Practice Tasks</title>
+</head>
+<body>
+<script>
+// Basic String and Variable Tasks by Namale
+let sentence = "Learning JavaScript is interesting";
+document.write("First character: " + sentence.charAt(0) + "<br>");
+document.write("Last character: " + sentence.charAt(sentence.length - 1) + "<br>");
+document.write("Length: " + sentence.length + "<br>");
+document.write("Character at index 10: " + sentence.charAt(10) + "<br><br>");
+
+// Object Tasks - Mobile by Namale
+let mobile = {
+    brand: "Samsung",
+    model: "Galaxy S21",
+    year: 2021,
+    os: "Android"
+};
+mobile.battery = "4500mAh";
+mobile.os = "Android 13";
+
+for (let prop in mobile) {
+    document.write(prop + ": " + mobile[prop] + "<br>");
+}
+document.write("<br>");
+
+// Object and Function Binding by Namale
+let employee = {
+    firstName: "Megha",
+    lastName: "Sharma"
+};
+
+function introduce(position) {
+    document.write("Hi, I am " + this.firstName + " " + this.lastName + ", working as " + position + "<br>");
+}
+
+let introMegha = introduce.bind(employee, "Developer");
+introMegha();
+
+let anotherEmp = { firstName: "Rahul", lastName: "Verma" };
+introduce.call(anotherEmp, "Manager");
+
+document.write(introduce.toString() + "<br><br>");
+
+// Constructor Function by Namale
+function Laptop(brand, model, ram, storage) {
+    this.brand = brand;
+    this.model = model;
+    this.ram = ram;
+    this.storage = storage;
+}
+
+let laptop1 = new Laptop("HP", "Pavilion", "8GB", "512GB SSD");
+let laptop2 = new Laptop("Dell", "Inspiron", "16GB", "1TB HDD");
+
+document.body.innerHTML += "Brand: " + laptop1.brand + ", RAM: " + laptop1.ram + "<br>";
+document.body.innerHTML += "Brand: " + laptop2.brand + ", RAM: " + laptop2.ram + "<br><br>";
+
+// Vowel Counting by Namale
+function countVowels(string) {
+    let count = 0;
+    for (let char of string.toLowerCase()) {
+        if ('aeiou'.includes(char)) {
+            count++;
+        }
+    }
+    return count;
+}
+
+document.write("Vowel count: " + countVowels("Programming is Awesome!") + "<br><br>");
+
+// Loops Practice by Namale
+i = 10;
+do {
+    document.write(i + "<br>");
+    i--;
+} while (i >= 1);
+document.write("<br>");
+
+// Utility Bill Calculator by Namale
+function calculateWaterBill() {
+    return 250 * 5;
+}
+function calculateGasBill() {
+    return 150 * 7;
+}
+document.write("Total Bill: " + (calculateWaterBill() + calculateGasBill()) + "<br><br>");
+
+// Pre/Post Increment Practice by Namale
+let x = 3;
+let y = 7;
+document.write((++x) * (--y) + "<br>");
+document.write((x++) + (--y) + "<br>");
+document.write((--x) + (y--) + "<br>");
+document.write((++x) * (y++) + "<br><br>");
+
+// Mobile & Internet Bill by Namale
+function mobileBill(calls = 200, rate = 1.5) {
+    return calls * rate;
+}
+function internetBill(data = 100, rate = 5) {
+    return data * rate;
+}
+let mb = mobileBill();
+let ib = internetBill();
+document.write("Mobile Bill: " + mb + ", Internet Bill: " + ib + ", Total: " + (mb + ib) + "<br><br>");
+
+// For Loop - Variable Update by Namale
+for (let i = 1; i <= 5; i++) {
+    let x = 2;
+    ++x;
+    i = ++x;
+    document.write(i + "<br>");
+}
+document.write("<br>");
+
+// Reverse Loop by Namale
+for (let i = 5; i >= 1; i--) {
+    document.write("The value of i is: " + i + "<br>");
+}
+document.write("<br>");
+
+// Even Numbers with Loop by Namale
+for (let i = 0; i <= 10; i++) {
+    if (i % 2 === 0) {
+        document.write(i + "<br>");
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Data Storage Example</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h2, h3 {
+            text-align: center;
+            color: #2d3a4b;
+            margin-bottom: 18px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 14px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #f9fafb;
+            transition: border 0.2s;
+        }
+        input:focus {
+            border-color: #4f8cff;
+            outline: none;
+            background: #fff;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #4f8cff 60%, #38b6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #38b6ff 60%, #4f8cff 100%);
+        }
+        #output {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 12px;
+            font-size: 1rem;
+            color: #222;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>User Registration Form</h2>
+        <form id="userForm">
+            <label>
+                Name:
+                <input type="text" id="name" required />
+            </label>
+            <label>
+                Age:
+                <input type="number" id="age" required min="1" />
+            </label>
+            <label>
+                Email:
+                <input type="email" id="email" required />
+            </label>
+            <button type="submit">Submit</button>
+        </form>
+
+        <h3>Stored User Data:</h3>
+        <pre id="output"></pre>
+    </div>
+    <script>
+        const form = document.getElementById("userForm");
+        const output = document.getElementById("output");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const age = document.getElementById("age").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            const user = { name, age, email };
+
+            localStorage.setItem("userData", JSON.stringify(user));
+
+            displayStoredData();
+            form.reset();
+        });
+
+        function displayStoredData() {
+            const storedUser = localStorage.getItem("userData");
+            if (storedUser) {
+                const userObj = JSON.parse(storedUser);
+                output.textContent =
+                    `Name:  ${userObj.name}\n` +
+                    `Age:   ${userObj.age}\n` +
+                    `Email: ${userObj.email}`;
+            } else {
+                output.textContent = "No user data stored yet.";
+            }
+        }
+
+        displayStoredData();
+    </script>
+</body>
+</html>

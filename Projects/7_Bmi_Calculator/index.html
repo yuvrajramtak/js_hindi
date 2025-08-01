@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            background-color: #007BFF;
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            margin: 0;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            margin-top: 40px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            font-size: 1rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        #final_ans,
+        #bmi_range {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        h4 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        p {
+            margin: 5px 0;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>BMI Calculator</h1>
+
+    <form action="" method="get">
+        <label for="height">Enter Your Height (in cm)</label>
+        <input type="number" id="height" name="height" placeholder="e.g., 170">
+
+        <label for="weight">Enter Your Weight (in kg)</label>
+        <input type="number" id="weight" name="weight" placeholder="e.g., 65">
+
+        <input type="submit" value="Calculate" id="calculate">
+    </form>
+
+    <p id="final_ans"></p>
+    <p id="bmi_range"></p>
+
+    <h4>BMI Weight Guide</h4>
+    <p>Under Weight = Less than 18.6</p>
+    <p>Normal Weight = Between 18.6 and 24.9</p>
+    <p>Over Weight = Greater than 24.9</p>
+
+
+   <script>
+    // Form element ko select kiya
+    const form = document.querySelector('form');
+
+    // Form ke submit hone par event listener lagaya
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Default form submit behavior (page reload) ko rok diya
+
+        // Height aur weight input field se value li aur integer mein convert kiya
+        const height = parseInt(document.querySelector('#height').value);
+        const weight = parseInt(document.querySelector('#weight').value);
+
+        // Result aur range wale paragraph elements ko select kiya
+        const result = document.querySelector('#final_ans');
+        const range = document.querySelector('#bmi_range');
+
+        // Check kiya ki height valid hai ya nahi
+        if (height === '' || height < 0 || isNaN(height)) {
+            result.innerHTML = `Please Give a Valid Height ${height}`; // Agar height galat hai to message dikhaya
+            range.innerHTML = ''; // Range message ko clear kiya
+        } 
+        // Check kiya ki weight valid hai ya nahi
+        else if (weight === '' || weight < 0 || isNaN(weight)) {
+            result.innerHTML = `Please Give a Valid Weight ${weight}`; // Agar weight galat hai to message dikhaya
+            range.innerHTML = ''; // Range message ko clear kiya
+        } 
+        // Agar height aur weight dono valid hai to BMI calculate kiya
+        else {
+            // BMI ka formula: weight (kg) / height (m)^2
+            const bmi = (weight / ((height * height) / 10000)).toFixed(2); // BMI calculate kiya aur 2 decimal tak round kiya
+            result.innerHTML = `You Body to Mass Index is ${bmi}`; // Result paragraph mein BMI show kiya
+            
+
+            const bmiValue = parseFloat(bmi); // BMI ko float mein convert kiya taaki uspar comparison ho sake
+
+            // BMI ke range ke hisaab se condition check karke message set kiya
+            if (bmiValue > 24.9) {
+                range.innerHTML = `You are OverWeight`; 
+            
+            } else if (bmiValue < 18.6) {
+                range.innerHTML = `You are Under Weight`; 
+            } else {
+                range.innerHTML = `You are Healthy`;
+            }
+        }
+    });
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Change Background Color</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            background-color: black;
+        }
+
+        button {
+            padding: 1em 2em;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 1.4em;
+            border-radius: 2em;
+            border: 5px solid white;
+            background-color: transparent;
+            color: white;
+            cursor: pointer;
+            outline: none; /* Button ke focus outline ko hata diya gaya hai */
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="btn">Change Background Color</button>
+
+    <script>
+        const btn = document.getElementById("btn"); // Button element ko grab kar rahe hain uske ID ke through
+
+        // Ye function 0 se 255 ke beech ek random number return karta hai
+        let randomNum = () => {
+            return Math.floor(Math.random() * 256); // Math.random() 0-1 ke beech hota hai, usko 256 se multiply kar ke floor kiya
+        };
+
+        // Ye function random RGB color generate karta hai aur body ka background set karta hai
+        let changeColor = () => {
+            // 3 random numbers generate karke RGB color banaya
+            let randomColor = `rgb(${randomNum()}, ${randomNum()}, ${randomNum()})`;
+
+            // Us random color ko body ke backgroundColor me set kar diya
+            document.body.style.backgroundColor = randomColor;
+        }
+
+        // Jab button click hoga tab changeColor function chalega
+        btn.addEventListener('click', changeColor);
+
+        // Jab page load hoga tab bhi ek random background color set hoga
+        window.addEventListener('load', changeColor);
+    </script>
+</body>
+
+</html>

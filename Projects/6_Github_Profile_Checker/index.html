@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Github Profile Search</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        html,
+        body {
+            font-family: "Oswald", sans-serif;
+            font-size: 62.5%;
+            background-image: linear-gradient(to bottom, #000000, #001f3f, #000000);
+            min-height: 100vh;
+        }
+
+        body {
+            font-size: 1.6rem;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .search {
+            display: flex;
+            width: 100%;
+            max-width: 50rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search input {
+            padding: 0.8rem 1.2rem;
+            width: 100%;
+            border: none;
+            color: black;
+        }
+
+        .search input:focus-visible {
+            outline: 1px solid purple;
+        }
+
+        .primary-btn {
+            background-color: purple;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background-color: rgb(80, 0, 80);
+        }
+
+        .primary-btn:active {
+            background-color: rgb(180, 0, 180);
+        }
+
+        #profileContainer {
+            width: 100%;
+        }
+
+        .profile-box {
+            margin: auto;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px 5px rgba(255, 255, 255, 0.3);
+            width: 90%;
+            max-width: 70rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-box:hover {
+            transform: scale(1.05);
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .left h1 {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .avatar {
+            height: 10rem;
+            width: 10rem;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+        }
+
+        .about {
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .about h2 {
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+        }
+
+        .status {
+            display: grid;
+            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+            gap: 2rem;
+        }
+
+        .status-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        #loading {
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Search Github Profile</h1>
+
+        <!-- Input Box + Button -->
+        <div class="search">
+            <input type="text" name="searchInput" id="searchInput" placeholder="Enter your Github Username">
+            <button id="search-btn" class="primary-btn">Search</button>
+        </div>
+
+        <!-- Result Container -->
+        <div id="profileContainer"></div>
+
+        <!-- Loading Text -->
+        <div id="loading"></div>
+    </div>
+
+    <script>
+         // ✅ GitHub API ka base URL — yahan se user data milega
+const url = "https://api.github.com/users/";
+
+// ✅ HTML elements ko JS mein access kiya gaya hai using IDs
+const searchInputEl = document.getElementById("searchInput"); // Username input field
+const searchButton = document.getElementById("search-btn"); // "Search" button
+const profileContainerEl = document.getElementById("profileContainer"); // Profile card yahan dikhega
+const loadingElm = document.getElementById("loading"); // Loading message dikhane ke liye
+
+// ✅ Ye function ek user ka profile card banata hai, jo page par show hoga
+const generateProfile = (profile) => {
+    return `
+        <div class="profile-box">
+            <div class="top-section">
+                <div class="left">
+                    <div class="avatar">
+                        <img src="${profile.avatar_url}" alt="avatar">
+                    </div>
+                    <div class="self">
+                        <h1>${profile.name || "No Name Provided"}</h1>
+                        <h1>@${profile.login}</h1>
+                    </div>
+                </div>
+                <a href="${profile.html_url}" target="_blank">
+                    <button class="primary-btn" type="button">Check Profile</button>
+                </a>
+            </div>
+
+            <div class="about">
+                <h2>About</h2>
+                <p>${profile.bio || "No bio available"}</p>
+            </div>
+
+            <div class="status">
+                <div class="status-item">
+                    <h3>Followers</h3>
+                    <p>${profile.followers}</p>
+                </div>
+                <div class="status-item">
+                    <h3>Followings</h3>
+                    <p>${profile.following}</p>
+                </div>
+                <div class="status-item">
+                    <h3>Repos</h3>
+                    <p>${profile.public_repos}</p>
+                </div>
+            </div>
+        </div>
+    `;
+};
+
+// ✅ Ye main function hai jo GitHub API se data fetch karta hai
+const fetchProfile = async () => {
+    const userName = searchInputEl.value; // Input box se username liya
+    loadingElm.innerText = "Loading............"; // Loading message show kiya
+    loadingElm.style.color = "white"; // Text ka color set kiya
+
+    try {
+        // ✅ GitHub API call ki — dynamic URL banakar
+        const res = await fetch(`${url}${userName}`);
+        const data = await res.json(); // Response ko JSON format mein convert kiya
+        console.log(data); // Debugging ke liye data console mein print kiya
+
+        // ✅ Agar valid user data mila (matlab user exist karta hai)
+        if (data?.id) {
+            loadingElm.innerText = ""; // Loading message hata diya
+            profileContainerEl.innerHTML = generateProfile(data); // Profile card generate karke show kiya
+        } else {
+            // ❌ Invalid username ya user not found
+            loadingElm.innerHTML = data.message; // Error message show
+            loadingElm.style.color = "red"; // Error ka color red
+            profileContainerEl.innerHTML = ""; // Pehle ka data clear kiya
+        }
+    } catch (error) {
+        // ❌ Network error ya unexpected error handle kiya
+        console.log({ error }); // Console mein error print
+        loadingElm.innerText = "Something went wrong."; // User ko error message dikhaya
+    }
+};
+
+// ✅ Search button click hone par `fetchProfile` function call hota hai
+searchButton.addEventListener('click', fetchProfile);
+
+    </script>
+</body>
+
+</html>

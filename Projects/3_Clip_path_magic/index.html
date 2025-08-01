@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clip Path Magic Torch</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background-color: black;
+    }
+
+    /* Root par default CSS variables (x, y) define kiya */
+    :root {
+      --x: 50vw; /* Center by default horizontally */
+      --y: 50vh; /* Center by default vertically */
+    }
+
+    
+    .container {
+      width: 100%;
+      height: 100vh;
+      background: url('image.png') no-repeat center center;
+      background-size: cover;
+      /* Clip-path se ek circular area dikh raha hai jo mouse ke sath move karta hai */
+      clip-path: circle(150px at var(--x) var(--y));
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="container"></div>
+
+  <script>
+    // HTML ke root element ko select kiya (jaha custom properties set kar sakte hain)
+    let root = document.documentElement;
+
+    // Mouse move hone par function chalega
+    root.addEventListener('mousemove', (e) => {
+      // Mouse ki X and Y position ko custom properties me store kiya
+      root.style.setProperty('--x', e.clientX + 'px');
+      root.style.setProperty('--y', e.clientY + 'px');
+    });
+  </script>
+</body>
+</html>

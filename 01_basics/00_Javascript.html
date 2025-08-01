@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Notes in Hinglish</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .code-box {
+      background-color: #f8f9fa;
+      border-left: 5px solid #0d6efd;
+      padding: 10px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+    .tip, .mistake {
+      padding: 10px;
+      margin: 10px 0;
+      border-left: 5px solid;
+    }
+    .tip {
+      background-color: #e7f3fe;
+      border-color: #0dcaf0;
+    }
+    .mistake {
+      background-color: #f8d7da;
+      border-color: #dc3545;
+    }
+  </style>
+</head>
+<body class="container py-4">
+
+
+  <p><strong>console.log()</strong> ka use browser ke console me message print karne ke liye hota hai. Ye debugging aur check karne ke liye use hota hai ki code sahi chal raha hai ya nahi.</p>
+
+  <h2>JavaScript Kya Hai?</h2>
+  <p>JavaScript ek programming language hai jo websites ko interactive banata hai. Matlab aap sirf dekh nahi sakte, balki uss page ke saath interact bhi kar sakte ho (click, type, move etc.). JavaScript ka use browser ke andar hota hai, bina kisi installation ke.</p>
+
+  <h2>JavaScript Kya-Kya Kar Sakta Hai?</h2>
+  <ul>
+    <li>HTML content ko update karna</li>
+    <li>Images ya elements ko hide/show karna</li>
+    <li>Form validation (submit se pehle check karna)</li>
+    <li>Popups (alert, prompt, confirm)</li>
+    <li>Mouse aur keyboard ke events handle karna</li>
+    <li>Dynamic effects aur animations banana</li>
+  </ul>
+
+  <div class="tip"><strong>Tip:</strong> JavaScript browser ke andar hi run hota hai, installation ki zarurat nahi hoti!</div>
+
+  <h2>JavaScript Syntax (Likhnay ka Tarika)</h2>
+  <ul>
+    <li>Statements end hote hain <code>;</code> se (optional but preferred)</li>
+    <li>JavaScript <strong>case-sensitive</strong> hota hai</li>
+    <li>Curly braces <code>{ }</code> ka use block banane ke liye hota hai</li>
+    <li><code>//</code> se comment likhte hain (code ko explain karne ke liye)</li>
+  </ul>
+
+  <h2>JavaScript Statements</h2>
+  <p>Statement ek complete instruction hoti hai jo JavaScript samajhta hai.</p>
+  <ul>
+    <li>Variables: <code>let x = 5;</code></li>
+    <li>Operators: <code>+, -, *, /</code></li>
+    <li>Values: <code>10, "Hello"</code></li>
+    <li>Functions: <code>alert("Hi")</code></li>
+  </ul>
+
+  <h2>JavaScript Variables</h2>
+  <p>Variables containers hote hain jisme data store karte hain. Use karte hai <code>var</code>, <code>let</code>, <code>const</code>.</p>
+  <div class="code-box">
+var x = 10;
+let name = "Ravi";
+const pi = 3.14;
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> <code>const</code> ka use un cheezon ke liye karein jo change nahi hongi.</div>
+
+  <h2>JavaScript Operators</h2>
+  <div class="code-box">
+var a = 5;
+var b = 2;
+var sum = a + b;
+var power = a ** b; // a raised to b
+  </div>
+
+  <h2>JavaScript Data Types</h2>
+  <div class="code-box">
+let age = 25;                  // Number
+let name = "Megha";            // String
+let isPassed = true;           // Boolean
+let car = null;                // Null
+let x;                         // Undefined
+let person = {name:"Ravi", age:22}; // Object
+  </div>
+
+  <h2>JavaScript Functions</h2>
+  <p>Function ek reusable block of code hota hai jo kisi task ko perform karta hai.</p>
+  <div class="code-box">
+function greet(name) {
+  return "Hello " + name;
+}
+console.log(greet("Megha")); // Output: Hello Megha
+  </div>
+
+  <h2>JavaScript Objects</h2>
+  <p>Objects me data hota hai key-value pair ke form me.</p>
+  <div class="code-box">
+let student = {
+  name: "Ravi",
+  age: 20,
+  city: "Mumbai"
+};
+console.log(student.name); // Ravi
+  </div>
+
+  <h2>JavaScript Events</h2>
+  <p>Events se aap user ke actions ko handle kar sakte ho, jaise click, hover, type, etc.</p>
+  <button class="btn btn-warning mb-3" onclick="alert('Button Clicked!')">Click Me!</button>
+
+  <h2>JavaScript Strings</h2>
+  <div class="code-box">
+let car1 = "BMW";
+let car2 = 'Audi';
+let message = `Welcome ${car1} and ${car2}`;
+  </div>
+
+  <h2>JavaScript String Methods</h2>
+  <div class="code-box">
+let msg = "Hello World";
+msg.length;             // 11
+msg.toUpperCase();      // "HELLO WORLD"
+msg.toLowerCase();      // "hello world"
+msg.slice(0, 5);        // "Hello"
+msg.replace("World", "JavaScript"); // "Hello JavaScript"
+  </div>
+
+  <h2>JavaScript Comments</h2>
+  <div class="code-box">
+// Ye ek single line comment hai
+
+/*
+  Ye ek multi-line
+  comment ka example hai
+*/
+  </div>
+
+  <h2>Simple Alert Example</h2>
+  <button class="btn btn-danger" onclick="alert('Welcome to JavaScript Learning!')">Show Alert</button>
+
+  <h2>Console Log Example</h2>
+  <div class="code-box">
+console.log("Hello from console!");
+  </div>
+
+  <div class="mistake"><strong>Mistake:</strong> Variable declare karte waqt <code>let</code> ya <code>var</code> bhoolna global variable bana deta hai (jo galat practice hai).</div>
+
+  <div class="tip"><strong>Tip:</strong> Code ko samajhne aur debug karne ke liye <code>console.log()</code> ka use bahut hi helpful hota hai.</div>
+
+  <script>
+    // Sample script for interaction
+    console.log("JS file loaded successfully!");
+  </script>
+
+</body>
+</html>

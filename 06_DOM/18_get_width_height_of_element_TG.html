@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #box {
+      width: 150px;
+      height: 300px;
+      background-color: blue;
+      border: 8px solid red;
+      padding: 10px;
+      margin: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div id="box">
+    <p>This is a Dummy Text !</p>
+  </div>
+
+
+
+  <script>
+    let box = document.getElementById("box");
+
+    //Offset Values
+    let width = box.offsetWidth; //Width of the element including padding and border
+    let height = box.offsetHeight; //Height of the element including padding and border
+    console.log(`The total Width with Padding Margin is ${width}`);
+
+
+  console.log(`The total Height with Padding Margin is ${height}`);
+
+    //Client Values
+    let width1 = box.clientWidth; //Width of the element excluding padding and border
+    let height1 = box.clientHeight; //Height of the element excluding padding and border
+    console.log(`The total Width without Padding Border is ${width1}`);
+    console.log(`The total Height without Padding Border is ${height1}`);
+  </script>
+</body>
+
+</html>

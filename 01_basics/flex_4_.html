@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Practice Tasks</title>
+</head>
+<body>
+<script>
+// Basic String and Variable Tasks by Namale
+let sentence = "Learning JavaScript is interesting";
+document.write("First character: " + sentence.charAt(0) + "<br>");
+document.write("Last character: " + sentence.charAt(sentence.length - 1) + "<br>");
+document.write("Length: " + sentence.length + "<br>");
+document.write("Character at index 10: " + sentence.charAt(10) + "<br><br>");
+
+// Object Tasks - Mobile by Namale
+let mobile = {
+    brand: "Samsung",
+    model: "Galaxy S21",
+    year: 2021,
+    os: "Android"
+};
+mobile.battery = "4500mAh";
+mobile.os = "Android 13";
+
+for (let prop in mobile) {
+    document.write(prop + ": " + mobile[prop] + "<br>");
+}
+document.write("<br>");
+
+// Object and Function Binding by Namale
+let employee = {
+    firstName: "Megha",
+    lastName: "Sharma"
+};
+
+function introduce(position) {
+    document.write("Hi, I am " + this.firstName + " " + this.lastName + ", working as " + position + "<br>");
+}
+
+let introMegha = introduce.bind(employee, "Developer");
+introMegha();
+
+let anotherEmp = { firstName: "Rahul", lastName: "Verma" };
+introduce.call(anotherEmp, "Manager");
+
+document.write(introduce.toString() + "<br><br>");
+
+// Constructor Function by Namale
+function Laptop(brand, model, ram, storage) {
+    this.brand = brand;
+    this.model = model;
+    this.ram = ram;
+    this.storage = storage;
+}
+
+let laptop1 = new Laptop("HP", "Pavilion", "8GB", "512GB SSD");
+let laptop2 = new Laptop("Dell", "Inspiron", "16GB", "1TB HDD");
+
+document.body.innerHTML += "Brand: " + laptop1.brand + ", RAM: " + laptop1.ram + "<br>";
+document.body.innerHTML += "Brand: " + laptop2.brand + ", RAM: " + laptop2.ram + "<br><br>";
+
+// Vowel Counting by Namale
+function countVowels(string) {
+    let count = 0;
+    for (let char of string.toLowerCase()) {
+        if ('aeiou'.includes(char)) {
+            count++;
+        }
+    }
+    return count;
+}
+
+document.write("Vowel count: " + countVowels("Programming is Awesome!") + "<br><br>");
+
+// Loops Practice by Namale
+i = 10;
+do {
+    document.write(i + "<br>");
+    i--;
+} while (i >= 1);
+document.write("<br>");
+
+// Utility Bill Calculator by Namale
+function calculateWaterBill() {
+    return 250 * 5;
+}
+function calculateGasBill() {
+    return 150 * 7;
+}
+document.write("Total Bill: " + (calculateWaterBill() + calculateGasBill()) + "<br><br>");
+
+// Pre/Post Increment Practice by Namale
+let x = 3;
+let y = 7;
+document.write((++x) * (--y) + "<br>");
+document.write((x++) + (--y) + "<br>");
+document.write((--x) + (y--) + "<br>");
+document.write((++x) * (y++) + "<br><br>");
+
+// Mobile & Internet Bill by Namale
+function mobileBill(calls = 200, rate = 1.5) {
+    return calls * rate;
+}
+function internetBill(data = 100, rate = 5) {
+    return data * rate;
+}
+let mb = mobileBill();
+let ib = internetBill();
+document.write("Mobile Bill: " + mb + ", Internet Bill: " + ib + ", Total: " + (mb + ib) + "<br><br>");
+
+// For Loop - Variable Update by Namale
+for (let i = 1; i <= 5; i++) {
+    let x = 2;
+    ++x;
+    i = ++x;
+    document.write(i + "<br>");
+}
+document.write("<br>");
+
+// Reverse Loop by Namale
+for (let i = 5; i >= 1; i--) {
+    document.write("The value of i is: " + i + "<br>");
+}
+document.write("<br>");
+
+// Even Numbers with Loop by Namale
+for (let i = 0; i <= 10; i++) {
+    if (i % 2 === 0) {
+        document.write(i + "<br>");
+    }
+}
+document.write("<br>");
+
+// Control Flow and Conditions by Namale
+let num1 = 10;
+let num2 = 20;
+if (num1 < num2) {
+    document.write(num1 + " is less than " + num2 + "<br>");
+}
+
+const isUserLoggedIn = true;
+if (isUserLoggedIn) {
+    document.write("User is logged in<br>");
+}
+
+let a = 10;
+let b = "10";
+if (a == b) {
+    document.write(a + " is equal to " + b + "<br>");
+}
+
+let c = 10;
+let d = 12;
+if (c === d) {
+    document.write("c is equal to d<br>");
+}
+
+let e = 10;
+let f = 20;
+if (e != f) {
+    document.write("e is not equal to f<br>");
+}
+
+let g = 10;
+let h = 20;
+if (g !== h) {
+    document.write("g is not equal to h<br>");
+}
+
+let i = 30;
+let j = 20;
+if (i > j) {
+    document.write("i is greater than j<br>");
+}
+
+let k = 10;
+let l = 20;
+if (k < l) {
+    document.write("k is less than l<br>");
+}
+
+let m = 25;
+let n = 20;
+if (m >= n || 5 > 3) {
+    document.write("m is greater than or equal to n<br>");
+}
+
+let o = 10;
+let p = 20;
+if (o <= p) {
+    document.write(o + " is less than or equal to " + p + "<br>");
+}
+
+const temperature = 41;
+if (temperature < 50) {
+    document.write("Temperature is less than 50<br>");
+} else {
+    document.write("Temperature is greater than 50<br>");
+}
+document.write("Code Executed<br>");
+
+const score = 200;
+if (score >= 200) {
+    const power = "fly";
+    var power1 = "swim";
+    document.write("User power: " + power + "<br>");
+}
+document.write("User power: " + power1 + "<br>");
+
+const balance = 3200;
+if (balance > 1000) document.write("User has balance greater than 1000<br>");
+
+const bankBalance = 2000;
+if (bankBalance < 500) {
+    document.write("Bank balance is less than 500<br>");
+} else if (bankBalance < 1000) {
+    document.write("Bank balance is less than 1000<br>");
+} else if (bankBalance < 1500) {
+    document.write("Bank balance is less than 1500<br>");
+} else {
+    document.write("Bank balance is greater than 1500<br>");
+}
+
+const UserLoggedIn = true;
+const debitCard = true;
+const loggedInFromGoogle = false;
+const loggedInFromEmail = true;
+
+if (UserLoggedIn && debitCard) {
+    document.write("Allowed to buy Course<br>");
+}
+if (loggedInFromGoogle || loggedInFromEmail) {
+    document.write("User Logged in from Google or Email<br>");
+}
+
+const month = 3;
+switch (month) {
+    case 1:
+        document.write("January<br>");
+        break;
+    case 2:
+        document.write("February<br>");
+        break;
+    case 3:
+        document.write("March<br>");
+        break;
+    default:
+        document.write("Invalid Month<br>");
+        break;
+}
+
+const rainbowColor = "Yellow";
+switch (rainbowColor) {
+    case "Violet":
+        document.write("The color is Violet<br>");
+        break;
+    case "Indigo":
+        document.write("The color is Indigo<br>");
+        break;
+    case "Blue":
+        document.write("The color is Blue<br>");
+        break;
+    case "Green":
+        document.write("The color is Green<br>");
+        break;
+    case "Yellow":
+        document.write("The color is Yellow<br>");
+        break;
+    default:
+        document.write("Invalid Color<br>");
+        break;
+}
+
+const iceTeaPrice = 120;
+iceTeaPrice > 100 ? document.write("Price Greater than 100<br>") : document.write("Price Less than 100<br>");
+
+const iceTeaPrice2 = 120;
+iceTeaPrice2 > 100 ? document.write("Price Greater than 100<br>") :
+iceTeaPrice2 < 100 ? document.write("Price Less than 100<br>") : document.write("Price is 100<br>");
+
+const iceTeaPrice3 = 120;
+iceTeaPrice3 > 100 ? document.write("Price Greater than 100<br>") :
+iceTeaPrice3 < 100 ? document.write("Price Less than 100<br>") :
+iceTeaPrice3 === 100 ? document.write("Price is 100<br>") :
+iceTeaPrice3 >= 100 ? document.write("Price Greater than or equal to 100<br>") :
+iceTeaPrice3 <= 100 ? document.write("Price Less than or equal to 100<br>") :
+document.write("Price is not a number<br>");
+
+const useremail = "meghraj@gmail.com";
+if (useremail) {
+    document.write("User Email Present<br>");
+} else {
+    document.write("No Email Present<br>");
+}
+
+const useremail2 = "";
+if (useremail2) {
+    document.write("User Email Present<br>");
+} else {
+    document.write("No Email Present<br>");
+}
+
+const emptyArray = [];
+if (emptyArray.length === 0) {
+    document.write("Array is empty<br>");
+}
+
+const emptyObject = {};
+if (Object.keys(emptyObject).length === 0) {
+    document.write("Object is empty<br>");
+}
+
+let value1 = 5 ?? 10;
+document.write("Value1: " + value1 + "<br>");
+
+let value2 = null ?? 10;
+document.write("Value2: " + value2 + "<br>");
+
+let value3 = undefined ?? 15;
+document.write("Value3: " + value3 + "<br>");
+
+let value4 = null ?? 20 ?? 30;
+document.write("Value4: " + value4 + "<br>");
+
+</script>
+</body>
+</html>
